@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tnq_root" name="Optimize" sequence="5"
+              web_icon="tnq_base,static/description/icon.png"
+              groups="base.group_user"/>
+    <menuitem id="menu_tnq_config" name="Configuration" parent="menu_tnq_root" sequence="100"
+              groups="tnq_base.group_executive,base.group_system"/>
+</odoo>

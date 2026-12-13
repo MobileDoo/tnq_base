@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnq_dashboard_source_view_list" model="ir.ui.view">
+        <field name="name">tnq.dashboard.source.list</field>
+        <field name="model">tnq.dashboard.source</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category"/>
+                <field name="source_type"/>
+                <field name="res_model"/>
+                <field name="payload_type"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="tnq_dashboard_source_view_form" model="ir.ui.view">
+        <field name="name">tnq.dashboard.source.form</field>
+        <field name="model">tnq.dashboard.source</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="payload_type"/>
+                            <field name="source_type"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="res_model"/>
+                            <field name="method_name" invisible="source_type != 'method'"/>
+                            <field name="domain" invisible="source_type != 'read_group'"/>
+                            <field name="measure" invisible="source_type != 'read_group'"/>
+                            <field name="groupby" invisible="source_type != 'read_group'"/>
+                            <field name="date_field" invisible="source_type != 'read_group'"/>
+                            <field name="value_format"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What this source shows"/>
+                    <group string="Default parameters (JSON)">
+                        <field name="default_params" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="tnq_dashboard_source_action" model="ir.actions.act_window">
+        <field name="name">Dashboard data sources</field>
+        <field name="res_model">tnq.dashboard.source</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tnq_dashboard_source" name="Dashboard data sources"
+              parent="menu_tnq_config" action="tnq_dashboard_source_action" sequence="90"/>
+</odoo>

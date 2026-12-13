@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_tnq_dashboard_source_user,tnq.dashboard.source user read,tnq.dashboard.source,base.group_user,r,
+access_tnq_dashboard_source_exec,tnq.dashboard.source executive,tnq.dashboard.source,tnq_base.group_executive,crud,
+access_tnq_dashboard_source_admin,tnq.dashboard.source admin,tnq.dashboard.source,base.group_system,crud,
